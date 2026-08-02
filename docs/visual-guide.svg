@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">How a complexity claim becomes a failing test</title>
+  <desc id="desc">An algorithm charges a counter for each comparison, move and probe. The counts are measured over a doubling series of input sizes, fitted to a growth class after dividing out the best constant, and asserted. The lower panel shows real measured counts for quicksort on an already sorted array with two pivot rules: the last-element pivot quadruples its work each time the input doubles and fits O(n squared), while median of three roughly doubles it and fits O(n log n).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="1" stop-color="#102f46"/>
+    </linearGradient>
+    <linearGradient id="bad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b4574f"/>
+      <stop offset="1" stop-color="#f0917f"/>
+    </linearGradient>
+    <linearGradient id="good" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f7f5f"/>
+      <stop offset="1" stop-color="#77d6a4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".32"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#66d9ef"/>
+    </marker>
+    <style>
+      .title { font: 700 32px system-ui, sans-serif; fill: #f4f7fb; }
+      .subtitle { font: 16px system-ui, sans-serif; fill: #a9bed0; }
+      .box-title { font: 700 18px system-ui, sans-serif; fill: #f8fbff; }
+      .box-copy { font: 14px system-ui, sans-serif; fill: #bed0df; }
+      .panel-title { font: 700 20px system-ui, sans-serif; fill: #f8fbff; }
+      .mono { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #d8f6ff; }
+      .mono-dim { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #91aabd; }
+      .badge { font: 700 13px system-ui, sans-serif; fill: #06121d; }
+      .verdict { font: 700 16px system-ui, sans-serif; fill: #f8fbff; }
+      .arrow { stroke: #66d9ef; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="24" fill="url(#bg)"/>
+  <text x="60" y="62" class="title">A complexity claim, enforced</text>
+  <text x="60" y="91" class="subtitle">Counted operations · scale-free fitting · the same verdict on every machine</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="126" width="235" height="132" rx="16" fill="#183b56" stroke="#2f6688"/>
+    <text x="86" y="163" class="box-title">Algorithm + Counter</text>
+    <text x="86" y="192" class="mono">comparison() move() probe()</text>
+    <text x="86" y="216" class="box-copy">charged at the call site,</text>
+    <text x="86" y="238" class="box-copy">never estimated afterwards</text>
+
+    <rect x="340" y="126" width="235" height="132" rx="16" fill="#154b5a" stroke="#29a3b7"/>
+    <text x="366" y="163" class="box-title">measure(sizes, work)</text>
+    <text x="366" y="192" class="mono">128 256 512 1024 2048</text>
+    <text x="366" y="216" class="box-copy">a fresh counter per size,</text>
+    <text x="366" y="238" class="box-copy">one row of data per run</text>
+
+    <rect x="620" y="126" width="235" height="132" rx="16" fill="#443568" stroke="#8b72c9"/>
+    <text x="646" y="163" class="box-title">GrowthFit.classify</text>
+    <text x="646" y="192" class="box-copy">divide out the best constant,</text>
+    <text x="646" y="214" class="box-copy">score by mean relative error,</text>
+    <text x="646" y="236" class="box-copy">lowest error wins</text>
+
+    <rect x="900" y="126" width="245" height="132" rx="16" fill="#28513e" stroke="#5ab785"/>
+    <text x="926" y="163" class="box-title">assertEquals(...)</text>
+    <text x="926" y="192" class="mono">Growth.LINEARITHMIC</text>
+    <text x="926" y="216" class="box-copy">deterministic for fixed input</text>
+    <rect x="926" y="228" width="150" height="21" rx="10" fill="#66d9ef"/>
+    <text x="939" y="243" class="badge">NO CLOCK INVOLVED</text>
+  </g>
+
+  <path d="M295 192 L340 192" class="arrow"/>
+  <path d="M575 192 L620 192" class="arrow"/>
+  <path d="M855 192 L900 192" class="arrow"/>
+
+  <rect x="60" y="300" width="1085" height="336" rx="18" fill="#0d2133" stroke="#28465e"/>
+  <text x="88" y="340" class="panel-title">Same algorithm, same sorted input, one line of difference</text>
+  <text x="88" y="366" class="box-copy">Measured totals from the suite. Nothing here is timed; these are exact operation counts.</text>
+
+  <text x="88" y="404" class="verdict">QuickSort(Pivot.LAST)</text>
+  <text x="290" y="404" class="mono-dim">every partition is empty on one side</text>
+  <rect x="860" y="388" width="245" height="24" rx="12" fill="url(#bad)"/>
+  <text x="884" y="405" class="badge">x4.0 per doubling = O(n^2)</text>
+
+  <text x="92" y="434" class="mono">n =   128</text>
+  <rect x="240" y="422" width="168" height="14" rx="7" fill="url(#bad)"/>
+  <text x="420" y="434" class="mono-dim">8 121</text>
+
+  <text x="92" y="458" class="mono">n =   256</text>
+  <rect x="240" y="446" width="252" height="14" rx="7" fill="url(#bad)"/>
+  <text x="504" y="458" class="mono-dim">32 633</text>
+
+  <text x="92" y="482" class="mono">n =   512</text>
+  <rect x="240" y="470" width="336" height="14" rx="7" fill="url(#bad)"/>
+  <text x="588" y="482" class="mono-dim">130 809</text>
+
+  <text x="92" y="506" class="mono">n =  1024</text>
+  <rect x="240" y="494" width="420" height="14" rx="7" fill="url(#bad)"/>
+  <text x="672" y="506" class="mono-dim">523 769</text>
+
+  <text x="92" y="530" class="mono">n =  2048</text>
+  <rect x="240" y="518" width="504" height="14" rx="7" fill="url(#bad)"/>
+  <text x="756" y="530" class="mono-dim">2 096 121</text>
+
+  <text x="88" y="576" class="verdict">QuickSort(Pivot.MEDIAN_OF_THREE)</text>
+  <text x="390" y="576" class="mono-dim">the middle of a sorted range is its median</text>
+  <rect x="860" y="560" width="245" height="24" rx="12" fill="url(#good)"/>
+  <text x="878" y="577" class="badge">x2.2 per doubling = O(n log n)</text>
+
+  <text x="92" y="606" class="mono">n =   128</text>
+  <rect x="240" y="594" width="33" height="14" rx="7" fill="url(#good)"/>
+  <text x="420" y="606" class="mono-dim">882</text>
+
+  <text x="92" y="626" class="mono">n =  2048</text>
+  <rect x="240" y="614" width="228" height="14" rx="7" fill="url(#good)"/>
+  <text x="756" y="626" class="mono-dim">22 278</text>
+
+  <rect x="60" y="660" width="1085" height="70" rx="18" fill="#123047" stroke="#2f6688"/>
+  <text x="88" y="690" class="box-copy">Bar length is logarithmic. The quadratic run does ninety-four times the work of the linearithmic one at n = 2048,</text>
+  <text x="88" y="714" class="box-copy">on the identical array — which is why the pivot rule is the algorithm, and why the claim is a test rather than a comment.</text>
+</svg>

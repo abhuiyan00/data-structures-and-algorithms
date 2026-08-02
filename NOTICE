@@ -1,0 +1,18 @@
+Data Structures and Algorithms
+Copyright (c) 2026 Data Structures and Algorithms contributors
+
+This repository is a clean-room implementation. Historical coursework was
+inspected only to identify broad learning goals: asymptotic notation and the
+growth hierarchy, abstract data types and their array and linked
+representations, amortised analysis, comparison and non-comparison sorting,
+searching and selection, hashing with chaining and open addressing, binary
+search trees and height balancing, priority queues, disjoint sets, graph
+representation and traversal, shortest paths, minimum spanning trees, string
+matching, dynamic programming, greedy algorithms, backtracking, and the
+distinction between polynomial and pseudo-polynomial time for NP-complete
+problems. No historical source code, personal records, binary artifacts,
+credentials, or third-party project files were copied.
+
+The runnable implementation uses only the Java standard library. JUnit 5 is a
+test-scope dependency and is distributed under the Eclipse Public License 2.0.
+Apache Maven and its plugins are distributed under the Apache License 2.0.
