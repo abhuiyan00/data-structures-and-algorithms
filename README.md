@@ -8,7 +8,7 @@ growth class, and fails if the fit disagrees with the claim in the javadoc. Noth
 timed, so the verdict is identical on a fast machine, a loaded CI runner, and a laptop on
 battery.
 
-![How a complexity claim becomes a failing test](docs/visual-guide.svg)
+![Counted quicksort operations plotted on a log scale over doubling input sizes: the last-element pivot climbs from 8,121 to 2,096,121 and fits O(n²), while median-of-three climbs from 882 to 22,278 and fits O(n log n) — on the identical sorted array](docs/visual-guide.svg)
 
 ## What this demonstrates
 
@@ -123,3 +123,21 @@ The syllabus of a data structures and algorithms course supplied the topic list 
 sequence of structures, the classical algorithms, the standard analyses. Everything in this
 repository was written from that topic list. See `NOTICE` for provenance and `TASKS.md` for
 intentional next steps.
+
+## Technology
+
+- **Java** — implementations in `src/main/java/dsa/` keep collections, graph algorithms, search, sorting, and exact solvers in one typed teaching library.
+- **Maven** — `pom.xml` defines the Java release and supplies the repeatable compile-and-test entry point used by the repository.
+- **JUnit Jupiter** — `src/test/java/dsa/` checks semantic behavior and the growth classifications associated with each implementation.
+- **`dsa.complexity.Counter`** — the library's own instrumentation records comparisons, probes, and moves so `GrowthFit` can classify measured work without timing a machine.
+
+## Skills demonstrated
+
+- Implementing data structures with explicit representation invariants.
+- Comparing algorithmic strategies on inputs that expose their different growth behavior.
+- Designing deterministic instrumentation for complexity experiments.
+- Testing graph, tree, hashing, sorting, string, and dynamic-programming contracts.
+
+## License
+
+MIT ([`LICENSE`](LICENSE)); provenance and third-party test/build tooling notices are in [`NOTICE`](NOTICE).
